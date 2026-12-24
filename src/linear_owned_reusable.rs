@@ -87,4 +87,4 @@ impl<T> Drop for LinearOwnedReusable<T> {
 }
 
 unsafe impl<T: Send> Send for LinearOwnedReusable<T> {} // SAFETY: sending the data is allowed if it's Send
-unsafe impl<T: Send> Sync for LinearOwnedReusable<T> {} // SAFETY: the Mutex manages synchronization so only Send is required
+unsafe impl<T: Sync> Sync for LinearOwnedReusable<T> {} // SAFETY: the Mutex manages synchronization so only Send is required
