@@ -4,11 +4,10 @@ description = "A thread-safe object pool collection with automatic return and at
 version = "0.1.6"
 readme = "README.md"
 authors = ["Etienne Vaillant <vaillant.etienne@gmail.com>"]
-edition = "2021"
+edition = "2024"
 license = "BSL-1.0"
 documentation = "https://docs.rs/lockfree-object-pool"
 homepage = "https://github.com/EVaillant/lockfree-object-pool"
-repository = "https://github.com/EVaillant/lockfree-object-pool"
 keywords = ["atomic", "object-pool", "non-blocking", "lock-free"]
 categories = ["concurrency", "memory-management", "data-structures"]
 exclude = ["benches/criterion"]
@@ -18,8 +17,8 @@ exclude = ["benches/criterion"]
 [dev-dependencies]
 sharded-slab = "0.1"
 object-pool = "0.6"
-criterion = "0.7"
-criterion-plot = "0.6"
+criterion = "0.8"
+criterion-plot = "0.8"
 
 [[bench]]
 name = "bench"

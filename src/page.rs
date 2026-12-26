@@ -68,7 +68,7 @@ impl<T> Page<T> {
     #[inline]
     pub fn alloc(&self) -> Option<PageId> {
         self.free
-            .fetch_update(Ordering::SeqCst, Ordering::Relaxed, |free| {
+            .try_update(Ordering::SeqCst, Ordering::Relaxed, |free| {
                 if free == 0 {
                     None
                 } else {
@@ -87,13 +87,13 @@ impl<T> Page<T> {
 
     #[inline]
     pub unsafe fn get(&self, id: &PageId) -> &T {
-        &*self.data[*id as usize].get()
+        unsafe { &*self.data[*id as usize].get() }
     }
 
     #[inline]
     #[allow(clippy::mut_from_ref)] // the function is marked as unsafe for a reason
     pub unsafe fn get_mut(&self, id: &PageId) -> &mut T {
-        &mut *self.data[*id as usize].get()
+        unsafe { &mut *self.data[*id as usize].get() }
     }
 }
 
