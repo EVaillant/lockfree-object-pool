@@ -3,7 +3,7 @@ use std::ptr;
 use std::sync::atomic::{AtomicPtr, Ordering};
 
 pub struct LinearPage<T> {
-    page: Page<T>,
+    pub(crate) page: Page<T>,
     next: AtomicPtr<LinearPage<T>>,
 }
 
@@ -50,7 +50,7 @@ impl<T> LinearPage<T> {
     }
 
     #[inline]
-    pub fn alloc<I>(&self, init: I) -> (&Page<T>, PageId)
+    pub fn alloc<I>(&self, init: I) -> (&LinearPage<T>, PageId)
     where
         I: Fn() -> T + Clone,
     {
@@ -58,7 +58,7 @@ impl<T> LinearPage<T> {
         loop {
             match linear_page.page.alloc() {
                 Some(id) => {
-                    return (&linear_page.page, id);
+                    return (linear_page, id);
                 }
                 None => {
                     linear_page = linear_page.get_or_create_next(init.clone());
