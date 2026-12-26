@@ -18,8 +18,8 @@ macro_rules! test_generic_02 {
     ($name:ident, $expression:expr) => {
         #[test]
         fn $name() {
-            use std::sync::mpsc;
             use std::sync::Arc;
+            use std::sync::mpsc;
             use std::thread;
 
             let pool = Arc::new($expression);
