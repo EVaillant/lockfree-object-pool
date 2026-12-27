@@ -56,6 +56,23 @@ macro_rules! test_generic_02 {
 }
 
 #[macro_export]
+macro_rules! test_generic_03 {
+    ($name:ident, $expression:expr) => {
+        #[test]
+        fn $name() {
+            use std::sync::Arc;
+
+            let pool = Arc::new($expression);
+            for _ in 0..2 {
+                let mut v = pool.pull_owned();
+                assert_eq!(*v, 0);
+                *v += 1;
+            }
+        }
+    };
+}
+
+#[macro_export]
 macro_rules! test_recycle_generic_01 {
     ($name:ident, $expression:expr) => {
         #[test]

@@ -13,12 +13,13 @@ fn make_recycle_pool() -> LinearObjectPool<u32> {
     LinearObjectPool::<u32>::new(Default::default, |_v| {})
 }
 
-test_generic_01!(test_linear_01, make_pool());
-test_generic_02!(test_linear_02, make_pool());
-test_recycle_generic_01!(test_linear_recycle_01, make_recycle_pool());
+test_generic_01!(test_generic_linear_01, make_pool());
+test_generic_02!(test_generic_linear_02, make_pool());
+test_generic_03!(test_generic_linear_03, make_pool());
+test_recycle_generic_01!(test_generic_linear_recycle_01, make_recycle_pool());
 
 #[test]
-fn test_linear_03() {
+fn test_linear_01() {
     let pool = make_pool();
 
     let mut addrs = Vec::new();
@@ -47,7 +48,7 @@ fn test_linear_03() {
 }
 
 #[test]
-fn test_linear_04() {
+fn test_linear_02() {
     let pool = make_pool();
 
     let mut addrs = Vec::new();
